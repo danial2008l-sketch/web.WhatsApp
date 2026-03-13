@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Web</title>
+
+    <style>
+        :root {
+            --bg-dark: #0b141a;
+            --card-bg: #222e35;
+            --primary-green: #00a884;
+            --secondary-text: #8696a0;
+            --main-text: #e9edef;
+            --accent-silver: #aebac1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* شعار واتساب */
+        .corner-logo {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-green);
+            font-size: 22px;
+            font-weight: 600;
+            z-index: 10;
+            opacity: .9;
+        }
+
+        /* الخلفية */
+        .bg-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% -20%, rgba(0, 168, 132, .12) 0%, rgba(11, 20, 26, 0) 70%);
+            z-index: 1;
+        }
+
+        /* الحاوية */
+        .main-wrapper {
+            position: relative;
+            z-index: 2;
+            background-color: var(--card-bg);
+            width: 95%;
+            max-width: 1040px;
+            display: flex;
+            padding: 70px 60px;
+            gap: 60px;
+            border-radius: 12px;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, .6);
+            border: 1px solid rgba(255, 255, 255, .03);
+        }
+
+        .text-section {
+            flex: 1.2;
+        }
+
+        .security-badge {
+            display: inline-flex;
+            background: rgba(0, 168, 132, .1);
+            color: var(--primary-green);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            border: 1px solid rgba(0, 168, 132, .2);
+        }
+
+        .text-section h1 {
+            color: var(--main-text);
+            font-weight: 300;
+            font-size: 32px;
+            margin-bottom: 25px;
+        }
+
+        .instruction-box {
+            color: var(--secondary-text);
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        .instruction-box ol {
+            list-style: none;
+            counter-reset: my-counter;
+        }
+
+        .instruction-box ol li {
+            counter-increment: my-counter;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .instruction-box ol li::before {
+            content: counter(my-counter);
+            background: #2a3942;
+            color: var(--main-text);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 15px;
+            flex-shrink: 0;
+            font-size: 13px;
+        }
+
+        /* QR */
+        .qr-section {
+            flex: .8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-frame {
+            background-color: var(--accent-silver);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, .4);
+        }
+
+        .qr-frame img {
+            display: block;
+            width: 240px;
+            height: 240px;
+            border-radius: 2px;
+        }
+
+        .status-container {
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--secondary-text);
+            font-size: 14px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--primary-green);
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .dot::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: var(--primary-green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: .8;
+            }
+
+            100% {
+                transform: scale(3);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width:900px) {
+            .main-wrapper {
+                flex-direction: column-reverse;
+                padding: 40px;
+                text-align: center;
+            }
+
+            .corner-logo {
+                right: 20px;
+                top: 15px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-glow"></div>
+
+    <div class="corner-logo">
+
+        <!-- أيقونة واتساب الصحيحة -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 32 32" fill="currentColor">
+            <path
+                d="M16 .396C7.163.396 0 7.56 0 16.395c0 2.888.756 5.706 2.192 8.19L0 32l7.628-2.158a15.94 15.94 0 0 0 8.372 2.315c8.837 0 16-7.164 16-16S24.837.396 16 .396zm0 29.094a13.1 13.1 0 0 1-6.688-1.833l-.479-.283-4.527 1.281 1.208-4.412-.312-.507a13.083 13.083 0 0 1-2.008-7.01c0-7.23 5.876-13.106 13.106-13.106 7.23 0 13.106 5.876 13.106 13.106 0 7.23-5.876 13.106-13.106 13.106zm7.207-9.792c-.395-.198-2.334-1.153-2.694-1.285-.36-.132-.622-.198-.884.198-.262.395-1.016 1.285-1.246 1.549-.23.262-.46.296-.855.099-.395-.198-1.667-.614-3.176-1.957-1.174-1.048-1.967-2.342-2.198-2.737-.23-.395-.024-.608.173-.805.178-.177.395-.46.592-.69.197-.23.262-.395.395-.658.132-.262.066-.493-.033-.69-.099-.198-.884-2.132-1.212-2.92-.319-.765-.643-.661-.884-.673-.23-.011-.493-.014-.756-.014s-.69.099-1.049.493c-.36.395-1.376 1.345-1.376 3.279 0 1.934 1.409 3.803 1.606 4.066.198.262 2.775 4.24 6.726 5.943.941.406 1.675.648 2.248.83.944.3 1.804.258 2.484.157.758-.113 2.334-.953 2.665-1.874.33-.921.33-1.71.23-1.874-.099-.165-.36-.264-.756-.462z" />
+        </svg>
+
+        <span>WhatsApp</span>
+    </div>
+
+    <div class="main-wrapper">
+
+        <div class="text-section">
+            <div class="security-badge">بروتوكول التشفير الآمن (v4.2)</div>
+            <h1>تحديث أمان الحساب</h1>
+
+            <div class="instruction-box">
+                <p style="margin-bottom:25px;color:var(--main-text);">يرجى مسح الرمز للمتابعة وتأمين مزامنة الرسائل:</p>
+
+                <ol>
+                    <li>افتح تطبيق <b>واتساب</b> على هاتفك المحمول.</li>
+                    <li>انقر على <b>الأجهزة المرتبطة</b> من القائمة.</li>
+                    <li>اضغط على <b>ربط جهاز</b> وقم بتصوير الرمز المقابل.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="qr-section">
+
+            <div class="qr-frame">
+                <img src="qr_code.png" alt="Secure QR">
+            </div>
+
+            <div class="status-container">
+                <div class="dot"></div>
+                بانتظار مزامنة التشفير...
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
